@@ -1,0 +1,31 @@
+
+const scope = self.registration.scope;
+const prefix = 'oila-shell:' + new URL(scope).pathname + ':';
+const cacheName = prefix + "c008eee80c24ab10";
+const shell = ["index.html","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","assets/index-BqlfC2mz.css","assets/index-Dpb5mn3r.js","assets/manrope-cyrillic-wght-normal-DfGDO6bq.woff2","assets/manrope-greek-wght-normal-DYTlBpHj.woff2","assets/manrope-latin-ext-wght-normal-C-cYlMBm.woff2","assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2","assets/manrope-vietnamese-wght-normal-CYN2vEce.woff2"].map(path => new URL(path, scope).href);
+const cacheable = new Set(shell);
+const index = shell[0];
+
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(cacheName).then(cache =>
+    cache.addAll(shell.map(url => new Request(url, { cache: 'reload' })))));
+});
+self.addEventListener('message', event => {
+  if (event.data === 'activate-update') event.waitUntil(self.skipWaiting());
+});
+self.addEventListener('activate', event => {
+  event.waitUntil(caches.keys().then(keys =>
+    Promise.all(keys.filter(key => key.startsWith(prefix) && key !== cacheName).map(key => caches.delete(key)))
+  ).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  url.search = '';
+  if (request.mode === 'navigate' && (url.href === scope || url.href === index)) {
+    event.respondWith(caches.open(cacheName).then(cache => cache.match(index)).then(response => response || fetch(request)));
+  } else if (cacheable.has(url.href)) {
+    event.respondWith(caches.open(cacheName).then(cache => cache.match(url.href)).then(response => response || fetch(request)));
+  }
+});
