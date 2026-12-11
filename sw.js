@@ -1,8 +1,8 @@
 
 const scope = self.registration.scope;
 const prefix = 'oila-shell:' + new URL(scope).pathname + ':';
-const cacheName = prefix + "c008eee80c24ab10";
-const shell = ["index.html","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","assets/index-BqlfC2mz.css","assets/index-Dpb5mn3r.js","assets/manrope-cyrillic-wght-normal-DfGDO6bq.woff2","assets/manrope-greek-wght-normal-DYTlBpHj.woff2","assets/manrope-latin-ext-wght-normal-C-cYlMBm.woff2","assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2","assets/manrope-vietnamese-wght-normal-CYN2vEce.woff2"].map(path => new URL(path, scope).href);
+const cacheName = prefix + "ec8f5a8e67e04458";
+const shell = ["index.html","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","assets/index-BqlfC2mz.css","assets/index-DqeyrwSD.js","assets/manrope-cyrillic-wght-normal-DfGDO6bq.woff2","assets/manrope-greek-wght-normal-DYTlBpHj.woff2","assets/manrope-latin-ext-wght-normal-C-cYlMBm.woff2","assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2","assets/manrope-vietnamese-wght-normal-CYN2vEce.woff2"].map(path => new URL(path, scope).href);
 const cacheable = new Set(shell);
 const index = shell[0];
 
