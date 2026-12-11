@@ -1,14 +1,18 @@
 
 const scope = self.registration.scope;
 const prefix = 'oila-shell:' + new URL(scope).pathname + ':';
-const cacheName = prefix + "ec8f5a8e67e04458";
-const shell = ["index.html","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","assets/index-BqlfC2mz.css","assets/index-DqeyrwSD.js","assets/manrope-cyrillic-wght-normal-DfGDO6bq.woff2","assets/manrope-greek-wght-normal-DYTlBpHj.woff2","assets/manrope-latin-ext-wght-normal-C-cYlMBm.woff2","assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2","assets/manrope-vietnamese-wght-normal-CYN2vEce.woff2"].map(path => new URL(path, scope).href);
-const cacheable = new Set(shell);
-const index = shell[0];
+const cacheName = prefix + "7f43cf037e5c396a";
+const core = ["index.html","assets/index-64F4wVuh.css","assets/index-CPoSwseU.js"].map(path => new URL(path, scope).href);
+const extras = ["manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","assets/manrope-cyrillic-wght-normal-DfGDO6bq.woff2","assets/manrope-greek-wght-normal-DYTlBpHj.woff2","assets/manrope-latin-ext-wght-normal-C-cYlMBm.woff2","assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2","assets/manrope-vietnamese-wght-normal-CYN2vEce.woff2"].map(path => new URL(path, scope).href);
+const cacheable = new Set([...core, ...extras]);
+const index = core[0];
+const reload = url => new Request(url, { cache: 'reload' });
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cacheName).then(cache =>
-    cache.addAll(shell.map(url => new Request(url, { cache: 'reload' })))));
+  event.waitUntil(caches.open(cacheName).then(async cache => {
+    await cache.addAll(core.map(reload));
+    await Promise.allSettled(extras.map(url => cache.add(reload(url))));
+  }));
 });
 self.addEventListener('message', event => {
   if (event.data === 'activate-update') event.waitUntil(self.skipWaiting());
