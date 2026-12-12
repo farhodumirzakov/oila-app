@@ -1,8 +1,8 @@
 
 const scope = self.registration.scope;
 const prefix = 'oila-shell:' + new URL(scope).pathname + ':';
-const cacheName = prefix + "0c8adc95f65f9258";
-const core = ["index.html","assets/index-C7mi54Uh.css","assets/index-Xjzsl-LM.js"].map(path => new URL(path, scope).href);
+const cacheName = prefix + "ebfe3597ce75c779";
+const core = ["index.html","assets/index-BpKXLzr0.css","assets/index-CMIgzrhC.js"].map(path => new URL(path, scope).href);
 const extras = ["manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","assets/manrope-cyrillic-wght-normal-DfGDO6bq.woff2","assets/manrope-greek-wght-normal-DYTlBpHj.woff2","assets/manrope-latin-ext-wght-normal-C-cYlMBm.woff2","assets/manrope-latin-wght-normal-B6Sd7_ZV.woff2","assets/manrope-vietnamese-wght-normal-CYN2vEce.woff2"].map(path => new URL(path, scope).href);
 const cacheable = new Set([...core, ...extras]);
 const index = core[0];
